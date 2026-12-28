@@ -74,7 +74,7 @@ def processImage(path):
             If the GIF uses local colour tables, each frame will have its own palette.
             If not, we need to apply the global palette to the new frame.
             '''
-            if not im.getpalette():
+            if im.mode == 'P' and not im.getpalette():
                 im.putpalette(p)
             
             new_frame = Image.new('RGBA', im.size, (255, 0, 0, 0))
